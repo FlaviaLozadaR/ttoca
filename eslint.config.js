@@ -23,7 +23,10 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // varsIgnorePattern also allows `motion`: eslint's core JSX handling
+      // tracks usage of <Component /> tags but not <motion.div /> member
+      // expression tags, so the framer-motion import reads as "unused".
+      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion)' }],
     },
   },
 ])
